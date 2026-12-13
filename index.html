@@ -3,25 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FTB Quests 可视化编辑器</title>
+    <title>FTBQViewer · FTB Quests 任务书查看器</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <div class="app">
       <header class="topbar">
         <div class="brand">
-          <strong>FTB Quests 编辑器</strong>
+          <strong>FTBQViewer</strong>
           <span id="packTitle">未载入任务书</span>
         </div>
         <div class="actions">
-          <button id="openFolderBtn" title="用 Chrome 目录权限打开 quests 文件夹">打开文件夹</button>
-          <label class="fileButton" title="兼容模式：选择 quests 文件夹中的文件">
+          <button id="openFolderBtn" title="用 Chrome / Edge 的目录权限打开 quests 文件夹">打开文件夹</button>
+          <label class="fileButton" title="兼容模式：选择 quests 文件夹里的文件">
             导入文件
             <input id="fileInput" type="file" webkitdirectory multiple hidden>
           </label>
-          <button id="saveCurrentBtn" title="保存当前章节">保存当前</button>
-          <button id="saveAllBtn" title="保存全部已修改文件">保存全部</button>
-          <button id="downloadCurrentBtn" title="下载当前章节">下载当前</button>
+          <button id="saveCurrentBtn" disabled title="只读预览：保存功能暂未开放">保存当前</button>
+          <button id="saveAllBtn" disabled title="只读预览：保存功能暂未开放">保存全部</button>
+          <button id="downloadCurrentBtn" disabled title="只读预览：下载功能暂未开放">下载当前</button>
+          <span class="roBadge" title="只读预览">只读</span>
         </div>
       </header>
 
@@ -38,9 +39,7 @@
           <button id="zoomOutBtn" title="缩小">-</button>
           <input id="zoomRange" type="range" min="35" max="220" value="100" title="缩放">
           <button id="zoomInBtn" title="放大">+</button>
-          <button id="addQuestBtn" title="新增任务">新增任务</button>
-          <button id="duplicateQuestBtn" title="复制选中任务">复制</button>
-          <button id="deleteQuestBtn" class="danger" title="删除选中任务">删除</button>
+          <span class="hint">拖动空白处平移 · 滚轮缩放 · 点击任务查看属性</span>
           <span id="status" class="status">就绪</span>
         </div>
         <div id="viewport" class="viewport">
@@ -55,11 +54,10 @@
       <aside class="inspector">
         <div class="sectionHeader">属性</div>
         <div id="inspectorContent" class="inspectorContent">
-          <p class="empty">载入 `config/ftbquests/quests` 后选择章节或任务。</p>
+          <p class="empty">载入 <code>config/ftbquests/quests</code> 后选择章节或任务。</p>
         </div>
       </aside>
     </div>
-
     <script src="snbt.js"></script>
     <script src="app.js"></script>
   </body>
